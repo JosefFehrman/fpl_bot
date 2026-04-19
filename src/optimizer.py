@@ -1,6 +1,6 @@
 # src/optimizer.py
 import pandas as pd
-from pulp import LpProblem, LpVariable, LpMaximize, lpSum, LpBinary
+from pulp import LpProblem, LpVariable, LpMaximize, lpSum, LpBinary, PULP_CBC_CMD
 
 TOTAL_BUDGET = 1000  # £100M in tenths
 
@@ -35,6 +35,6 @@ def select_optimal_team(players: pd.DataFrame) -> pd.DataFrame:
     for team in players["team"].unique():
         prob += lpSum(vars_[i] for i in range(n) if players.at[i, "team"] == team) <= 3
 
-    prob.solve(msg=0)
+    prob.solve(PULP_CBC_CMD(msg=False))
     mask = [v.varValue == 1 for v in vars_]
     return players[mask]
