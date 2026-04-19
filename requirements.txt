@@ -4,3 +4,4 @@ streamlit~=1.45.1
 PuLP~=3.2.1
 joblib~=1.5.1
 scikit-learn
+python-dotenv
